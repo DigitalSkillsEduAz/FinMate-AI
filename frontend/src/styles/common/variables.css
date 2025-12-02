@@ -1,0 +1,64 @@
+/**
+ * CSS Variables - Premium Glassmorphism Color System
+ * Light = Dark kimi tünd görünüş
+ * Dark = Mövcud Dark görünüşü
+ */
+
+/* =======================
+   DEFAULT MODE (Light)
+   ======================= */
+   :root,
+   [data-theme="light"] {
+       /* Dark rəngli Light Mode */
+       --bg-primary: #667eea;   /* Parlaq bənövşəyi-mavi */
+       --bg-secondary: #764ba2; /* Dərin bənövşəyi */
+   
+       /* Glass Effect */
+       --glass-bg: rgba(255, 255, 255, 0.12);
+       --glass-border: rgba(255, 255, 255, 0.25);
+       --glass-shadow: rgba(31, 38, 135, 0.4);
+       --glass-glow: rgba(139, 92, 246, 0.2);
+   
+       /* Text Colors */
+       --text-primary: #ffffff;
+       --text-secondary: rgba(255, 255, 255, 0.85);
+       --text-muted: rgba(255, 255, 255, 0.65);
+   
+       /* Navigation */
+       --nav-border: rgba(255, 255, 255, 0.25);
+       --skeleton-bg: rgba(255, 255, 255, 0.18);
+   
+       /* Accent Colors */
+       --accent-primary: #ec4899; /* Neon Pink */
+       --accent-secondary: #d81b60;
+       --accent-glow: rgba(236, 72, 153, 0.4);
+   }
+   
+   /* =======================
+      DARK MODE (əsl dark)
+      ======================= */
+   [data-theme="dark"] {
+       --bg-primary: #1a1a1f;
+       --bg-secondary: #24242c;
+   
+       /* Glass Effect Dark */
+       --glass-bg: rgba(255, 255, 255, 0.08);
+       --glass-border: rgba(255, 255, 255, 0.16);
+       --glass-shadow: rgba(0, 0, 0, 0.45);
+       --glass-glow: rgba(139, 92, 246, 0.25);
+   
+       /* Text Colors */
+       --text-primary: #ffffff;
+       --text-secondary: rgba(255, 255, 255, 0.8);
+       --text-muted: rgba(255, 255, 255, 0.55);
+   
+       /* Navigation */
+       --nav-border: rgba(255, 255, 255, 0.15);
+       --skeleton-bg: rgba(255, 255, 255, 0.12);
+   
+       /* Accent */
+       --accent-primary: #9333ea; 
+       --accent-secondary: #a855f7;
+       --accent-glow: rgba(147, 51, 234, 0.4);
+   }
+   

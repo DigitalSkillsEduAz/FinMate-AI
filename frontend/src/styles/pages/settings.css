@@ -1,0 +1,312 @@
+/**
+ * Settings Page Main Styles
+ */
+
+@import '../components/settings/settings-base.css';
+
+.settings-page {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1rem 0.5rem;
+  /* Scroll performansı üçün optimallaşdırma */
+  will-change: scroll-position;
+  contain: layout style paint;
+  transform: translateZ(0); /* GPU acceleration */
+  -webkit-overflow-scrolling: touch; /* iOS smooth scroll */
+}
+
+@media (min-width: 640px) {
+  .settings-page {
+    padding: 2rem 1rem;
+  }
+}
+
+.settings-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .settings-header {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 2.5rem;
+  }
+}
+
+.settings-header-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(to right, var(--text-primary), var(--text-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@media (min-width: 640px) {
+  .settings-title {
+    font-size: 2.25rem;
+  }
+}
+
+.settings-subtitle {
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+}
+
+@media (min-width: 640px) {
+  .settings-subtitle {
+    margin-top: 0.5rem;
+    font-size: 1.125rem;
+  }
+}
+
+.settings-back-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--glass-bg);
+  border: 1.5px solid var(--glass-border);
+  color: var(--text-primary);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 0.875rem;
+  text-decoration: none;
+  backdrop-filter: blur(20px) saturate(200%);
+  -webkit-backdrop-filter: blur(20px) saturate(200%);
+  box-shadow: 
+    0 4px 16px var(--glass-shadow),
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+    0 0 25px var(--glass-glow);
+  position: relative;
+}
+
+.settings-back-button:hover {
+  transform: translateX(-4px);
+  box-shadow: 
+    0 6px 24px var(--glass-shadow),
+    0 0 0 1px rgba(255, 255, 255, 0.15) inset,
+    0 0 35px var(--accent-glow);
+}
+
+@media (min-width: 640px) {
+  .settings-back-button {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+  }
+}
+
+/* Hover effekti deaktiv edildi - statik rənglər */
+/* .settings-back-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+} */
+
+.settings-back-button svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.2s;
+}
+
+@media (min-width: 640px) {
+  .settings-back-button svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+/* Hover effekti deaktiv edildi */
+/* .settings-back-button:hover svg {
+  transform: translateX(-0.25rem);
+} */
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  /* Scroll performansı üçün optimallaşdırma */
+  will-change: auto;
+  contain: layout;
+}
+
+/* LIQUID SUBMIT BUTTON - Maye Təsdiq Düyməsi */
+.settings-submit-button {
+  width: 100%;
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  color: var(--text-primary);
+  padding: 1rem;
+  border-radius: 1.25rem;
+  font-weight: bold;
+  font-size: 1.125rem;
+  box-shadow: 
+    0 8px 32px var(--glass-shadow),
+    0 0 0 1px rgba(255, 255, 255, 0.15) inset,
+    0 2px 12px rgba(0, 0, 0, 0.06) inset,
+    0 0 40px var(--glass-glow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  border: 1.5px solid var(--glass-border);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  /* Scroll performansı üçün optimallaşdırma */
+  will-change: transform;
+  contain: layout style paint;
+}
+
+/* Liquid Wave Effect - Scroll zamanı deaktiv */
+.settings-submit-button::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at 40% 40%,
+    rgba(255, 255, 255, 0.15) 0%,
+    transparent 50%
+  );
+  animation: liquid-button-wave 6s ease-in-out infinite;
+  pointer-events: none;
+  border-radius: 50%;
+  /* Scroll performansı üçün - scroll zamanı animasiya dayandır */
+  animation-play-state: running;
+}
+
+/* Scroll zamanı animasiyaları dayandır */
+body.scrolling .settings-submit-button::before,
+body.scrolling .settings-submit-button::after {
+  animation-play-state: paused;
+}
+
+.settings-submit-button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.8),
+    transparent
+  );
+  pointer-events: none;
+  animation: liquid-shine 3s ease-in-out infinite;
+}
+
+@keyframes liquid-button-wave {
+  0%, 100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    border-radius: 50% 40% 60% 30%;
+  }
+  50% {
+    transform: translate(20%, -20%) scale(1.3) rotate(180deg);
+    border-radius: 40% 60% 30% 70%;
+  }
+}
+
+@keyframes liquid-shine {
+  0%, 100% {
+    opacity: 0.6;
+    transform: translateX(-100%);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+}
+
+.settings-submit-button:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-radius: 1.5rem;
+  box-shadow: 
+    0 16px 48px var(--glass-shadow),
+    0 0 0 1px rgba(255, 255, 255, 0.25) inset,
+    0 6px 20px rgba(0, 0, 0, 0.1) inset,
+    0 0 80px var(--accent-glow),
+    0 0 120px var(--accent-glow);
+  border-color: var(--accent-primary);
+}
+
+.settings-submit-button:hover::before {
+  animation: liquid-button-wave-hover 4s ease-in-out infinite;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.25) 0%,
+    transparent 60%
+  );
+}
+
+.settings-submit-button:hover::after {
+  opacity: 1;
+  animation: liquid-shine-fast 1.5s ease-in-out infinite;
+}
+
+@keyframes liquid-button-wave-hover {
+  0%, 100% {
+    transform: translate(0, 0) scale(1.2) rotate(0deg);
+    border-radius: 50% 40% 60% 30%;
+  }
+  33% {
+    transform: translate(25%, -25%) scale(1.5) rotate(120deg);
+    border-radius: 40% 60% 30% 70%;
+  }
+  66% {
+    transform: translate(-25%, 25%) scale(1.1) rotate(240deg);
+    border-radius: 60% 30% 70% 40%;
+  }
+}
+
+@keyframes liquid-shine-fast {
+  0%, 100% {
+    opacity: 0.9;
+    transform: translateX(-100%);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+}
+
+/* Hover effekti deaktiv edildi - statik rənglər */
+/* .settings-submit-button:hover {
+  background: linear-gradient(to right, rgb(79, 70, 229), rgb(147, 51, 234));
+  box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.5);
+  transform: scale(1.02);
+} */
+
+.settings-submit-button:active {
+  transform: scale(0.98);
+}
+
+.settings-submit-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.settings-submit-button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+

@@ -1,0 +1,110 @@
+/**
+ * HEADER STYLES - Navbar Problemləri Düzəldildi
+ * Alert Bell və Profile Dropdown üçün z-index və click handling
+ */
+
+/* Header Container */
+.header-container {
+    position: relative;
+    z-index: 50;
+}
+
+/* Alert Bell - Z-index düzəldildi */
+#alert-bell {
+    position: relative;
+    z-index: 51;
+}
+
+/* Alert Panel - Mobile responsive, üst-üstə gəlməsin */
+#alert-panel {
+    position: fixed !important;
+    z-index: 10002 !important;
+    pointer-events: auto !important;
+    /* Mobile-də header-dan aşağıda */
+    top: 3.5rem !important;
+    right: 0.5rem !important;
+    /* Desktop-də daha yaxşı pozisiya */
+    max-height: calc(100vh - 5rem) !important;
+    overflow-y: auto !important;
+    /* Görünür olmalıdır */
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: block !important;
+    /* Animasiya */
+    animation: fadeInDown 0.3s ease-out !important;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Profile Dropdown - Z-index düzəldildi */
+#profile-dropdown {
+    position: absolute !important;
+    right: 0 !important;
+    top: calc(100% + 0.5rem) !important;
+    z-index: 10001 !important;
+    pointer-events: auto !important;
+}
+
+/* Profile Dropdown Button - Click handling */
+#profile-dropdown-btn {
+    position: relative;
+    z-index: 51;
+}
+
+/* Prevent overlap */
+#alert-panel.active ~ #profile-dropdown,
+#profile-dropdown.active ~ #alert-panel {
+    display: none;
+}
+
+/* Mobile - Alert panel responsive */
+@media (max-width: 640px) {
+    #alert-panel {
+        top: 4rem !important;
+        right: 0.5rem !important;
+        left: 0.5rem !important;
+        width: calc(100vw - 1rem) !important;
+        max-width: calc(100vw - 1rem) !important;
+        max-height: calc(100vh - 5rem) !important;
+    }
+    
+    /* Profile dropdown mobile-də düzgün görünsün */
+    #profile-dropdown {
+        position: fixed !important;
+        top: 3.5rem !important;
+        right: 0.5rem !important;
+        z-index: 10001 !important;
+    }
+}
+
+/* Navbar stats üçün hover effektini deaktiv et - qəpiklər və analitika qalxıb-düşməsin */
+#user-stats-container .glass-card,
+#user-stats-container .glass-card:hover,
+.glass-card.no-hover-effect,
+.glass-card.no-hover-effect:hover {
+    transform: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: transparent !important;
+    border-radius: 9999px !important; /* Oval şəklində */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+#user-stats-container .glass-card:hover::before,
+#user-stats-container .glass-card:hover::after,
+.glass-card.no-hover-effect:hover::before,
+.glass-card.no-hover-effect:hover::after {
+    animation: none !important;
+    opacity: inherit !important;
+}
